@@ -9,14 +9,14 @@ describe('HealthCheckController (e2e)', () => {
     app = await generateTestApp();
   });
 
-  it('GET /api/health', () => {
+  it('GET /api/public/health', () => {
     return request(app.getHttpServer())
-      .get('/api/health')
+      .get('/api/public/health')
       .expect(200)
       .expect('OK');
   });
 
-  it('GET /api/health/memory', () => {
-    return request(app.getHttpServer()).get('/api/health/memory').expect(200);
+  it('GET /api/public/health/memory', () => {
+    return request(app.getHttpServer()).get('/api/public/health/memory').expect(200);
   });
 });

@@ -31,36 +31,16 @@ export class ConfigService {
     return process.env.LOG_LEVEL || 'debug';
   }
 
-  get DATABASE_HOST(): string {
-    return process.env.DATABASE_HOST || 'localhost';
-  }
+  get DATABASE_OPTIONS() {
+    const databaseUrl = process.env.DATABASE_URL || '';
+    const params = new URL(databaseUrl).searchParams;
 
-  get DATABASE_PORT(): number {
-    return Number(process.env.DATABASE_PORT);
-  }
-
-  get DATABASE_USERNAME(): string {
-    return process.env.DATABASE_USERNAME || 'admin';
-  }
-
-  get DATABASE_PASSWORD(): string {
-    return process.env.DATABASE_PASSWORD || '123456';
-  }
-
-  get DATABASE_NAME(): string {
-    return process.env.DATABASE_NAME || '';
-  }
-
-  get DATABASE_SCHEMA(): string {
-    return process.env.DATABASE_SCHEMA || '';
-  }
-
-  get POSTGRES_CONNECTION_TIMEOUT(): number {
-    return Number(process.env.POSTGRES_CONNECTION_TIMEOUT);
-  }
-
-  get DATABASE_SSL(): boolean {
-    return process.env.DATABASE_SSL === 'true';
+    return {
+      databaseUrl,
+      schema: params.get('schema') || undefined,
+      connectionLimit: Number(params.get('connection_limit')) || undefined,
+      poolTimeoutMs: Number(params.get('pool_timeout')) * 1000 || undefined,
+    };
   }
 
   get SALT_ROUNDS(): number {

@@ -28,4 +28,4 @@ async function bootstrap() {
 
   await app.listen(configService.PORT);
 }
-bootstrap();
+await bootstrap();

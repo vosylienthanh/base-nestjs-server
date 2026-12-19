@@ -12,7 +12,7 @@ import { PrismaService } from './prisma/prisma.service.js';
     ThrottlerModule.forRoot([
       {
         ttl: 0,
-        limit: 0,
+        limit: Infinity,
       },
     ]),
     ConfigServiceModule,

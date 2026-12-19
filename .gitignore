@@ -1,6 +1,10 @@
 # compiled output
 /dist
 /node_modules
+/build
+
+# TypeScript build cache
+*.tsbuildinfo
 
 # Logs
 logs
@@ -34,13 +38,24 @@ lerna-debug.log*
 !.vscode/launch.json
 !.vscode/extensions.json
 
-.env*
+# dotenv environment variable files
+.env
+.env.development.local
+.env.test.local
+.env.production.local
+.env.local
 
-.pnp.*
-.yarn/*
-!.yarn/patches
-!.yarn/plugins
-!.yarn/releases
-!.yarn/versions
+# temp directory
+.temp
+.tmp
 
-/generated/prisma
+# Runtime data
+pids
+*.pid
+*.seed
+*.pid.lock
+
+# Diagnostic reports (https://nodejs.org/api/report.html)
+report.[0-9]*.[0-9]*.[0-9]*.[0-9]*.json
+
+/src/generated/prisma
